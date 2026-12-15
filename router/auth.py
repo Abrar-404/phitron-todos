@@ -27,14 +27,14 @@ class CreateUsers(BaseModel):
     lastname: str
     password: str
     role: str = 'user'
-    # phone_number: str | None = None
+    phone_number: str | None = None
     
 class UpdateUsers(BaseModel):
     email: Optional[str] = Field(default=None) # noqa: UP045
     username: Optional[str] = Field(default=None) # noqa: UP045
     firstname: Optional[str] = Field(default=None)  # noqa: UP045
     lastname: Optional[str] = Field(default=None) # noqa: UP045
-    # phone_number: Optional[str] = Field(default=None) # noqa: UP045
+    phone_number: Optional[str] = Field(default=None) # noqa: UP045
     
 class UpdatePassword(BaseModel):
     current_password: str
@@ -91,7 +91,7 @@ def create_users(db: db_dependency, new_user: CreateUsers): # type: ignore
         hash_password = bcrypt_context.hash(new_user.password),
         is_active = True,
         role = new_user.role,
-        # phone_number = new_user.phone_number
+        phone_number = new_user.phone_number
     )
     
     db.add(user_model)
